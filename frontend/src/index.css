@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #0d0d0f;
+    color: #e8e8ec;
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #333337;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4d9fff44;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(26, 26, 29, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 20px rgba(77, 159, 255, 0.15);
+  }
+
+  .glow-orange {
+    box-shadow: 0 0 20px rgba(255, 119, 51, 0.15);
+  }
+
+  .node-card {
+    @apply rounded-lg border border-surface-4 bg-surface-2 px-3 py-2;
+    @apply transition-all duration-200;
+    animation: nodeEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .step-indicator {
+    @apply flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-mono;
+    @apply transition-all duration-300;
+  }
+
+  .step-indicator.active {
+    @apply bg-accent-blue/10 text-accent-blue border border-accent-blue/20;
+  }
+
+  .step-indicator.done {
+    @apply bg-accent-green/10 text-accent-green border border-accent-green/20;
+  }
+
+  .step-indicator.pending {
+    @apply bg-surface-3 text-surface-5 border border-surface-4;
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 25%,
+      rgba(77, 159, 255, 0.08) 50%,
+      transparent 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+/* React Flow overrides */
+.react-flow__background {
+  background: #0d0d0f !important;
+}
+
+.react-flow__edge-path {
+  stroke: #4a4a50 !important;
+  stroke-width: 1.5px;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #4d9fff !important;
+}
+
+.react-flow__handle {
+  background: #4a4a50 !important;
+  border: 1px solid #5a5a62 !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+
+.react-flow__controls {
+  background: #1a1a1d !important;
+  border: 1px solid #333337 !important;
+  border-radius: 8px !important;
+}
+
+.react-flow__controls-button {
+  background: transparent !important;
+  border: none !important;
+  color: #888 !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #2a2a2e !important;
+  color: #e8e8ec !important;
+}
+
+.react-flow__minimap {
+  background: #141416 !important;
+  border: 1px solid #333337 !important;
+  border-radius: 8px !important;
+}
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
